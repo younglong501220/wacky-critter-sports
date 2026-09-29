@@ -1,0 +1,7 @@
+{
+  "name": "樂一通：瘋狂世界運動會 (Looney Tunes: Wacky Sports)",
+  "description": "經典卡通狂暴亂鬥運動會！操控兔巴哥、太妃鴨、黃土狼與大嘴怪，享受 ACME 道具、鐵砧空投、TNT 爆破與狂暴大招對決！",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
