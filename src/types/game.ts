@@ -1,6 +1,6 @@
 export type GameMode = '1P_VS_AI' | '2P_LOCAL' | 'TRAINING';
 export type SportType = 'BASKETBALL' | 'SOCCER' | 'VOLLEYBALL';
-export type Difficulty = 'EASY' | 'NORMAL' | 'LOONEY';
+export type Difficulty = 'EASY' | 'NORMAL' | 'WACKY';
 export type ItemType = 'ANVIL' | 'TNT' | 'SPRING' | 'MAGNET' | 'BANANA';
 
 export interface CharacterDef {
@@ -21,101 +21,101 @@ export interface CharacterDef {
 }
 
 export const CHARACTERS: Record<string, CharacterDef> = {
-  bugs: {
-    id: 'bugs',
-    name: '兔巴哥',
-    englishName: 'Bugs Bunny',
-    tagline: '「嘿，出什麼事了，老兄？」',
-    color: '#9CA3AF',
-    accent: '#F472B6',
-    secondaryColor: '#FFFFFF',
+  digger: {
+    id: 'digger',
+    name: '鑽鑽鼴鼠',
+    englishName: 'Digger the Mole',
+    tagline: '「地底下的捷徑，我最熟！」',
+    color: '#6B4F3A',
+    accent: '#FDBA74',
+    secondaryColor: '#FDE047',
     speed: 7.2,
     jump: -14.2,
     power: 7.0,
-    skillName: '地洞穿梭妙計',
-    skillDesc: '瞬間遁入地洞，直接位移至球身或敵方球框下完成奪球！',
-    avatarEmoji: '🐰',
-    catchphrase: "What's up, Doc?"
+    skillName: '地道穿梭妙計',
+    skillDesc: '瞬間鑽入地道，直接位移至球身或敵方球框下完成奪球！',
+    avatarEmoji: '⛏️',
+    catchphrase: 'Dig it!'
   },
-  daffy: {
-    id: 'daffy',
-    name: '太妃鴨',
-    englishName: 'Daffy Duck',
-    tagline: '「你簡直不可理喻！我才是大明星！」',
-    color: '#1F2937',
-    accent: '#F97316',
-    secondaryColor: '#F59E0B',
+  honk: {
+    id: 'honk',
+    name: '吵吵鵝',
+    englishName: 'Honk the Goose',
+    tagline: '「嘎嘎嘎！這顆球是我的！」',
+    color: '#F3F4F6',
+    accent: '#60A5FA',
+    secondaryColor: '#F97316',
     speed: 7.8,
     jump: -13.0,
     power: 6.5,
-    skillName: '狂暴暴走嘴砲',
-    skillDesc: '發出刺耳咆哮震波，將對手震飛並暫時壓扁定身！',
-    avatarEmoji: '🦆',
-    catchphrase: "You're despicable!"
+    skillName: '大嗓門嘎嘎震波',
+    skillDesc: '發出刺耳的嘎嘎叫聲震波，將對手震飛並暫時壓扁定身！',
+    avatarEmoji: '🪿',
+    catchphrase: 'HONK HONK!'
   },
-  coyote: {
-    id: 'coyote',
-    name: '黃土狼',
-    englishName: 'Wile E. Coyote',
-    tagline: '「天才是我的第二個名字 (ACME 尊榮會員)」',
-    color: '#92400E',
-    accent: '#FDE047',
-    secondaryColor: '#D97706',
+  bolt: {
+    id: 'bolt',
+    name: '發明家海狸',
+    englishName: 'Bolt the Beaver',
+    tagline: '「這次的發明，一定會成功！（大概）」',
+    color: '#8B5A2B',
+    accent: '#FCD34D',
+    secondaryColor: '#38BDF8',
     speed: 6.4,
     jump: -13.6,
     power: 8.5,
-    skillName: 'ACME 火箭狂轟',
-    skillDesc: '背負 ACME 超級火箭發動高速衝撞，沿途引爆高爆地雷！',
-    avatarEmoji: '🐺',
-    catchphrase: 'Super Genius!'
+    skillName: 'ZAPCO 噴射背包',
+    skillDesc: '背上自製 ZAPCO 噴射背包高速衝撞，沿途引爆高爆地雷！',
+    avatarEmoji: '🦫',
+    catchphrase: 'Eureka!'
   },
-  taz: {
-    id: 'taz',
-    name: '大嘴怪',
-    englishName: 'Tasmanian Devil',
-    tagline: '「吼嚕嚕啦叭叭！！吃！！」',
-    color: '#5E2B0C',
-    accent: '#EF4444',
-    secondaryColor: '#B45309',
+  tusk: {
+    id: 'tusk',
+    name: '旋風山豬',
+    englishName: 'Tusk the Boar',
+    tagline: '「呼嚕嚕嚕——擋我者全部捲走！」',
+    color: '#57534E',
+    accent: '#FCA5A5',
+    secondaryColor: '#A8A29E',
     speed: 6.2,
     jump: -12.5,
     power: 10.0,
-    skillName: '毀滅塔斯旋風',
-    skillDesc: '化身狂暴龍捲風持續旋轉，無情捲飛一切對手、球與障礙！',
-    avatarEmoji: '🌪️',
-    catchphrase: 'Yarrghh Blabber!!'
+    skillName: '山豬陀螺旋風',
+    skillDesc: '化身狂暴陀螺旋風持續旋轉，無情捲飛一切對手、球與障礙！',
+    avatarEmoji: '🐗',
+    catchphrase: 'Oink-nado!'
   },
-  lola: {
-    id: 'lola',
-    name: '蘿拉兔',
-    englishName: 'Lola Bunny',
-    tagline: '「別叫我『寶貝』！看我灌籃！」',
-    color: '#D97706',
-    accent: '#EC4899',
+  kiki: {
+    id: 'kiki',
+    name: '袋鼠琪琪',
+    englishName: 'Kiki the Kangaroo',
+    tagline: '「跳得比籃框還高，才叫灌籃！」',
+    color: '#C2702E',
+    accent: '#14B8A6',
     secondaryColor: '#FDE68A',
     speed: 8.2,
     jump: -14.6,
     power: 7.5,
-    skillName: '空翻特技灌籃',
-    skillDesc: '超高速三連翻騰跳躍，直接無視防守將球暴扣入網！',
-    avatarEmoji: '🐇',
-    catchphrase: "Don't ever call me Doll!"
+    skillName: '袋鼠彈跳灌籃',
+    skillDesc: '超高速三連彈跳，直接無視防守將球暴扣入網！',
+    avatarEmoji: '🦘',
+    catchphrase: 'Boing boing, slam!'
   },
-  marvin: {
-    id: 'marvin',
-    name: '火星人馬文',
-    englishName: 'Marvin the Martian',
-    tagline: '「這地球的運動真讓我生氣，非常生氣！」',
-    color: '#15803D',
-    accent: '#EAB308',
-    secondaryColor: '#DC2626',
+  zeep: {
+    id: 'zeep',
+    name: '月球機器人吉普',
+    englishName: 'Zeep the Moon Bot',
+    tagline: '「嗶嗶——地球運動規則，載入失敗。」',
+    color: '#64748B',
+    accent: '#22D3EE',
+    secondaryColor: '#F472B6',
     speed: 6.8,
     jump: -14.0,
     power: 8.0,
-    skillName: 'Q-36 反重力射線',
-    skillDesc: '射出火星分解雷射，反轉對手重力並將球強行吸入己方球框！',
-    avatarEmoji: '👽',
-    catchphrase: 'Where is the Kaboom?!'
+    skillName: '反重力牽引光線',
+    skillDesc: '射出月光牽引光束，反轉對手重力並將球強行吸入己方球框！',
+    avatarEmoji: '🤖',
+    catchphrase: 'Beep-boop, score!'
   }
 };
 
@@ -137,7 +137,7 @@ export interface PlayerKeys {
   up: boolean;
   down: boolean;
   attack: boolean; // Shoot / Steal / Tackle
-  item: boolean;   // Use ACME item
+  item: boolean;   // Use ZAPCO item
   skill: boolean;  // Ultimate move
 }
 
@@ -156,11 +156,11 @@ export interface PlayerEntity {
   item: ItemType | null;
   squashedTimer: number; // flattened by anvil or shockwave
   burntTimer: number;    // face blackened by explosion
-  tornadoTimer: number;  // Taz spinning
+  tornadoTimer: number;  // Tusk spinning
   springTimer: number;   // jumping on springs
   slipTimer: number;     // slipped on banana
-  rocketTimer: number;   // coyote rocket dash
-  dunkTimer: number;     // Lola acrobatic dunk
+  rocketTimer: number;   // Bolt jetpack dash
+  dunkTimer: number;     // Kiki bounce dunk
   onGround: boolean;
   keys: PlayerKeys;
   stats: {

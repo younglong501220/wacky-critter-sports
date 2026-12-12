@@ -50,7 +50,7 @@ export class GameRenderer {
   private drawBackground(engine: GameEngine) {
     const ctx = this.ctx;
 
-    // Looney Tunes Inspired Cartoon Sky & Sunburst / Desert Backdrop
+    // Cartoon Sky & Sunburst / Desert Backdrop
     if (engine.sport === 'BASKETBALL') {
       // Warm vibrant arena / canyon sunset
       const grad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
@@ -60,7 +60,7 @@ export class GameRenderer {
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
-      // Distant cartoon desert plateaus (Wile E. Coyote Canyon)
+      // Distant cartoon desert plateaus (cartoon canyon)
       ctx.fillStyle = '#C2410C';
       ctx.beginPath();
       ctx.moveTo(0, GROUND_Y);
@@ -110,7 +110,7 @@ export class GameRenderer {
       ctx.lineWidth = 4;
       ctx.strokeRect(30, GROUND_Y - 4, CANVAS_WIDTH - 60, 4);
 
-      // Center Court Circle & ACME Logo
+      // Center Court Circle & ZAPCO Logo
       ctx.beginPath();
       ctx.arc(CANVAS_WIDTH / 2, GROUND_Y, 90, Math.PI, 0);
       ctx.stroke();
@@ -119,7 +119,7 @@ export class GameRenderer {
       ctx.arc(CANVAS_WIDTH / 2, GROUND_Y, 35, Math.PI, 0);
       ctx.stroke();
 
-      // ACME Center Court Mark
+      // ZAPCO Center Court Mark
       ctx.fillStyle = 'rgba(239, 68, 68, 0.4)';
       ctx.beginPath();
       ctx.arc(CANVAS_WIDTH / 2, GROUND_Y - 30, 26, 0, Math.PI * 2);
@@ -127,7 +127,7 @@ export class GameRenderer {
       ctx.fillStyle = '#FFE600';
       ctx.font = 'bold 13px Bungee, Impact, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('ACME', CANVAS_WIDTH / 2, GROUND_Y - 26);
+      ctx.fillText('ZAPCO', CANVAS_WIDTH / 2, GROUND_Y - 26);
 
       // 3-Point Arcs
       ctx.beginPath();
@@ -156,7 +156,7 @@ export class GameRenderer {
       ctx.fillStyle = '#000';
       ctx.font = 'bold 14px Bungee, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('★ ACME CUP ★', CANVAS_WIDTH / 2, 340);
+      ctx.fillText('★ ZAPCO CUP ★', CANVAS_WIDTH / 2, 340);
 
       // Lush Striped Grass
       ctx.fillStyle = '#16A34A';
@@ -205,30 +205,39 @@ export class GameRenderer {
       ctx.strokeRect(40, GROUND_Y - 4, CANVAS_WIDTH - 80, 4);
     }
 
-    // Top Looney Tunes Concentric Arch Rings Header Accent (Subtle cartoon trademark)
+    // Top Pennant flag header banner
     this.drawBullseyeBanner(ctx);
   }
 
   private drawBullseyeBanner(ctx: CanvasRenderingContext2D) {
-    // Elegant cartoon top arch banner
+    // Original pennant-flag header banner
     const cx = CANVAS_WIDTH / 2;
-    const cy = -80;
-    const radii = [190, 160, 130, 100, 70];
-    const colors = ['#991B1B', '#DC2626', '#EA580C', '#F59E0B', '#FDE047'];
-
-    radii.forEach((r, idx) => {
-      ctx.fillStyle = colors[idx];
+    const flagColors = ['#F59E0B', '#22C55E', '#3B82F6', '#EC4899', '#A855F7'];
+    ctx.strokeStyle = '#1F2937';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - 260, 6);
+    ctx.quadraticCurveTo(cx, 26, cx + 260, 6);
+    ctx.stroke();
+    for (let i = 0; i < 14; i++) {
+      const t = i / 13;
+      const x = cx - 250 + t * 500;
+      const y = 6 + Math.sin(t * Math.PI) * 18 - 2;
+      if (Math.abs(x - cx) < 150) continue;
+      ctx.fillStyle = flagColors[i % flagColors.length];
       ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI);
+      ctx.moveTo(x - 9, y);
+      ctx.lineTo(x + 9, y);
+      ctx.lineTo(x, y + 18);
+      ctx.closePath();
       ctx.fill();
-    });
-
+    }
     ctx.fillStyle = '#FFFFFF';
     ctx.font = 'bold 15px Bungee, Impact, sans-serif';
     ctx.textAlign = 'center';
     ctx.shadowColor = '#000';
     ctx.shadowBlur = 4;
-    ctx.fillText('LOONEY TUNES ★ WACKY WORLD OF SPORTS', cx, 28);
+    ctx.fillText('WACKY CRITTER SPORTS ★ 瘋狂動物運動會', cx, 28);
     ctx.shadowBlur = 0;
   }
 
@@ -375,7 +384,7 @@ export class GameRenderer {
   private drawHazardsAndCrates(engine: GameEngine) {
     const ctx = this.ctx;
 
-    // ACME Crates
+    // ZAPCO Crates
     engine.crates.forEach(c => {
       ctx.save();
       ctx.translate(c.x, c.y);
@@ -416,11 +425,11 @@ export class GameRenderer {
       ctx.moveTo(-18, 6); ctx.lineTo(18, 6);
       ctx.stroke();
 
-      // ACME Stencil
+      // ZAPCO Stencil
       ctx.fillStyle = '#EF4444';
       ctx.font = 'bold 10px Bungee, Impact, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('ACME', 0, 4);
+      ctx.fillText('ZAPCO', 0, 4);
 
       ctx.restore();
     });
@@ -510,7 +519,7 @@ export class GameRenderer {
 
   private drawPlayer(player: PlayerEntity, engine: GameEngine) {
     const ctx = this.ctx;
-    const char = CHARACTERS[player.charKey] || CHARACTERS.bugs;
+    const char = CHARACTERS[player.charKey] || CHARACTERS.digger;
 
     ctx.save();
     ctx.translate(player.x, player.y);
@@ -524,7 +533,7 @@ export class GameRenderer {
       ctx.scale(player.facing, 1);
     }
 
-    // Special Tornado Form for Taz
+    // Special Tornado Form for Tusk
     if (player.tornadoTimer > 0) {
       ctx.fillStyle = '#78350F';
       ctx.beginPath();
@@ -610,7 +619,7 @@ export class GameRenderer {
       ctx.stroke();
     }
 
-    // Rocket on back (Coyote)
+    // Jetpack on back (Bolt)
     if (player.rocketTimer > 0) {
       ctx.fillStyle = '#DC2626';
       ctx.fillRect(-35, -50, 14, 30);
@@ -631,96 +640,162 @@ export class GameRenderer {
   }
 
   private drawCharacterFeatures(ctx: CanvasRenderingContext2D, charKey: string, player: PlayerEntity, bodyColor: string) {
-    if (charKey === 'bugs') {
-      // Bugs Bunny: Long Tall Rabbit Ears & White Whiskers
+    ctx.lineJoin = 'round';
+    if (charKey === 'digger') {
+      // Digger the Mole: tiny round ears, big pink star nose, miner helmet with headlamp
       ctx.fillStyle = bodyColor;
       ctx.beginPath();
-      ctx.ellipse(-7, -84, 7, 24, -0.15, 0, Math.PI * 2);
-      ctx.ellipse(7, -84, 7, 24, 0.15, 0, Math.PI * 2);
+      ctx.arc(-16, -62, 6, 0, Math.PI * 2);
+      ctx.arc(18, -62, 6, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = '#000';
-      ctx.lineWidth = 3;
-      ctx.stroke();
-
-      // Pink Ear Insides
-      ctx.fillStyle = '#F472B6';
+      ctx.fillStyle = '#FDE047';
       ctx.beginPath();
-      ctx.ellipse(-7, -84, 4, 17, -0.15, 0, Math.PI * 2);
-      ctx.ellipse(7, -84, 4, 17, 0.15, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Buck Teeth
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(8, -40, 5, 6);
-      ctx.fillRect(13, -40, 5, 6);
-      ctx.strokeStyle = '#000';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(8, -40, 5, 6);
-      ctx.strokeRect(13, -40, 5, 6);
-
-    } else if (charKey === 'daffy') {
-      // Daffy Duck: Huge Orange Duck Bill
-      ctx.fillStyle = '#F97316';
-      ctx.beginPath();
-      ctx.ellipse(18, -45, 18, 8, 0, 0, Math.PI * 2);
+      ctx.arc(2, -66, 19, Math.PI, 0);
       ctx.fill();
       ctx.strokeStyle = '#000';
       ctx.lineWidth = 2.5;
       ctx.stroke();
-
-      // White neck collar ring
       ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(-18, -40, 36, 6);
-
-    } else if (charKey === 'coyote') {
-      // Wile E. Coyote: Long sharp snout & droopy ears
-      ctx.fillStyle = bodyColor;
       ctx.beginPath();
-      ctx.moveTo(12, -54);
-      ctx.lineTo(34, -46);
-      ctx.lineTo(12, -40);
+      ctx.arc(14, -76, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#F9A8D4';
+      ctx.beginPath();
+      ctx.ellipse(22, -40, 8, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    } else if (charKey === 'honk') {
+      // Honk the Goose: pointed orange beak, blue scarf, feather tuft
+      ctx.fillStyle = '#F97316';
+      ctx.beginPath();
+      ctx.moveTo(14, -48);
+      ctx.lineTo(38, -42);
+      ctx.lineTo(14, -36);
       ctx.closePath();
       ctx.fill();
       ctx.strokeStyle = '#000';
       ctx.lineWidth = 2.5;
       ctx.stroke();
-
-      // Black nose tip
-      ctx.fillStyle = '#000';
-      ctx.beginPath();
-      ctx.arc(34, -46, 4, 0, Math.PI * 2);
-      ctx.fill();
-
-    } else if (charKey === 'lola') {
-      // Lola Bunny: Long ears tied with pink hair tie
+      ctx.fillStyle = '#3B82F6';
+      ctx.fillRect(-22, -32, 44, 7);
+      ctx.fillRect(-26, -32, 8, 18);
       ctx.fillStyle = bodyColor;
       ctx.beginPath();
-      ctx.ellipse(-6, -82, 6, 22, -0.2, 0, Math.PI * 2);
-      ctx.ellipse(8, -82, 6, 22, 0.2, 0, Math.PI * 2);
+      ctx.moveTo(-4, -68);
+      ctx.quadraticCurveTo(-2, -84, 6, -80);
+      ctx.quadraticCurveTo(2, -74, 4, -68);
       ctx.fill();
-      ctx.strokeStyle = '#000';
-      ctx.lineWidth = 3;
       ctx.stroke();
-
-      // Pink hair tie / sweatband
-      ctx.fillStyle = '#EC4899';
-      ctx.fillRect(-18, -60, 36, 7);
-
-    } else if (charKey === 'marvin') {
-      // Marvin the Martian: Green Spartan Helmet with Yellow Broom Crest
-      ctx.fillStyle = '#15803D';
+    } else if (charKey === 'bolt') {
+      // Bolt the Beaver: round ears, flat paddle tail, inventor goggles
+      ctx.fillStyle = '#5B3A1A';
       ctx.beginPath();
-      ctx.arc(2, -58, 20, Math.PI, 0);
+      ctx.ellipse(-30, -14, 9, 18, 0.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.strokeStyle = '#000';
       ctx.lineWidth = 2.5;
       ctx.stroke();
-
-      // Yellow Broom Crest on top
-      ctx.fillStyle = '#EAB308';
-      ctx.fillRect(-12, -82, 24, 12);
+      ctx.fillStyle = bodyColor;
+      ctx.beginPath();
+      ctx.arc(-14, -66, 6, 0, Math.PI * 2);
+      ctx.arc(16, -66, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#374151';
+      ctx.fillRect(-22, -70, 44, 6);
+      ctx.fillStyle = '#38BDF8';
+      ctx.beginPath();
+      ctx.arc(-4, -70, 6, 0, Math.PI * 2);
+      ctx.arc(10, -70, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#1F2937';
+      ctx.beginPath();
+      ctx.ellipse(20, -40, 6, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (charKey === 'tusk') {
+      // Tusk the Boar: flat pink snout, curved tusks, bristle mohawk, pointed ears
+      ctx.fillStyle = '#292524';
+      for (let i = -12; i <= 12; i += 6) {
+        ctx.beginPath();
+        ctx.moveTo(i - 3, -66);
+        ctx.lineTo(i, -80);
+        ctx.lineTo(i + 3, -66);
+        ctx.fill();
+      }
+      ctx.fillStyle = bodyColor;
+      ctx.beginPath();
+      ctx.moveTo(-20, -60); ctx.lineTo(-24, -76); ctx.lineTo(-10, -66); ctx.closePath();
+      ctx.fill();
       ctx.strokeStyle = '#000';
-      ctx.strokeRect(-12, -82, 24, 12);
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.fillStyle = '#FCA5A5';
+      ctx.beginPath();
+      ctx.ellipse(24, -40, 8, 9, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#7F1D1D';
+      ctx.beginPath();
+      ctx.arc(22, -42, 1.8, 0, Math.PI * 2);
+      ctx.arc(26, -38, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.arc(14, -30, 6, Math.PI * 0.9, Math.PI * 1.6);
+      ctx.stroke();
+    } else if (charKey === 'kiki') {
+      // Kiki the Kangaroo: tall pointed ears, teal headband, thick tail
+      ctx.fillStyle = bodyColor;
+      ctx.strokeStyle = '#000';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(-12, -64); ctx.lineTo(-10, -92); ctx.lineTo(-2, -66); ctx.closePath();
+      ctx.moveTo(6, -66); ctx.lineTo(14, -92); ctx.lineTo(16, -64); ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-18, -12);
+      ctx.quadraticCurveTo(-44, -4, -48, 4);
+      ctx.lineTo(-38, 6);
+      ctx.quadraticCurveTo(-30, -2, -16, -2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#14B8A6';
+      ctx.fillRect(-20, -64, 40, 6);
+      ctx.fillStyle = '#1F2937';
+      ctx.beginPath();
+      ctx.ellipse(20, -42, 4, 3, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (charKey === 'zeep') {
+      // Zeep the Moon Bot: square visor head, antenna, bolts
+      ctx.fillStyle = '#94A3B8';
+      ctx.strokeStyle = '#000';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(-20, -74, 44, 14, 4);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(2, -74);
+      ctx.lineTo(2, -90);
+      ctx.stroke();
+      ctx.fillStyle = '#F472B6';
+      ctx.beginPath();
+      ctx.arc(2, -92, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#22D3EE';
+      ctx.fillRect(-14, -44, 30, 5);
+      ctx.fillStyle = '#CBD5E1';
+      ctx.beginPath();
+      ctx.arc(-24, -52, 4, 0, Math.PI * 2);
+      ctx.arc(26, -52, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
     }
   }
 

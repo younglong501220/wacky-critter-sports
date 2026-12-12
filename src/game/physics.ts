@@ -38,8 +38,8 @@ export class GameEngine {
   public volleyNet = { x: CANVAS_WIDTH / 2 - 8, y: GROUND_Y - 160, width: 16, height: 160 };
 
   constructor(
-    p1Char: string = 'bugs',
-    p2Char: string = 'daffy',
+    p1Char: string = 'digger',
+    p2Char: string = 'honk',
     isP2AI: boolean = true,
     sport: SportType = 'BASKETBALL',
     duration: number = 60,
@@ -61,8 +61,8 @@ export class GameEngine {
       lastScorer: null
     };
 
-    const p1Data = CHARACTERS[p1Char] || CHARACTERS.bugs;
-    const p2Data = CHARACTERS[p2Char] || CHARACTERS.daffy;
+    const p1Data = CHARACTERS[p1Char] || CHARACTERS.digger;
+    const p2Data = CHARACTERS[p2Char] || CHARACTERS.honk;
 
     this.players = [
       this.createPlayer(0, p1Data.name, p1Char, false, 200, 1),
@@ -169,7 +169,7 @@ export class GameEngine {
       if (this.shakeAmount < 0.2) this.shakeAmount = 0;
     }
 
-    // Spawn ACME crates randomly
+    // Spawn ZAPCO crates randomly
     if (this.crates.length < 2 && Math.random() < 0.007) {
       const types: ItemType[] = ['ANVIL', 'TNT', 'SPRING', 'MAGNET', 'BANANA'];
       this.crates.push({
@@ -198,7 +198,7 @@ export class GameEngine {
           p.item = c.type;
           p.stats.itemsUsed++;
           sound.playBoing();
-          this.addFloatingText(p.x, p.y - 65, `ACME: ${this.getItemName(c.type)}!`, '#00F0FF');
+          this.addFloatingText(p.x, p.y - 65, `ZAPCO: ${this.getItemName(c.type)}!`, '#00F0FF');
           this.spawnParticles(c.x, c.y, 10, '#FFD700', 'star');
           this.crates.splice(i, 1);
         }
@@ -244,14 +244,14 @@ export class GameEngine {
       case 'ANVIL': return '1000t 鐵砧';
       case 'TNT': return 'TNT 炸彈';
       case 'SPRING': return '超級彈簧';
-      case 'MAGNET': return 'ACME 磁鐵';
+      case 'MAGNET': return 'ZAPCO 磁鐵';
       case 'BANANA': return '香蕉皮';
     }
   }
 
   private updatePlayer(player: PlayerEntity, index: number) {
     const opp = this.players[index === 0 ? 1 : 0];
-    const char = CHARACTERS[player.charKey] || CHARACTERS.bugs;
+    const char = CHARACTERS[player.charKey] || CHARACTERS.digger;
 
     // Squashed status
     if (player.squashedTimer > 0) {
@@ -271,7 +271,7 @@ export class GameEngine {
       return;
     }
 
-    // Taz tornado status
+    // Tusk tornado status
     if (player.tornadoTimer > 0) {
       player.tornadoTimer--;
       player.x += player.facing * 7.5;
@@ -300,7 +300,7 @@ export class GameEngine {
       return;
     }
 
-    // Rocket dash (Wile E. Coyote)
+    // Jetpack dash (Bolt)
     if (player.rocketTimer > 0) {
       player.rocketTimer--;
       player.x += player.facing * 13;
@@ -318,7 +318,7 @@ export class GameEngine {
       return;
     }
 
-    // Lola Acrobatic Dunk
+    // Kiki bounce dunk
     if (player.dunkTimer > 0) {
       player.dunkTimer--;
       const targetHoop = index === 0 ? this.hoopRight : this.hoopLeft;
@@ -379,7 +379,7 @@ export class GameEngine {
       this.handlePlayerAttack(player, index, opp);
     }
 
-    // ACME Item Key
+    // ZAPCO Item Key
     if (player.keys.item && player.item) {
       player.keys.item = false;
       this.useItem(player, index, opp);
@@ -530,7 +530,7 @@ export class GameEngine {
           shooterIndex: index
         });
         sound.playBoing();
-        this.addFloatingText(player.x, player.y - 45, '🧨 ACME TNT 點火!', '#FF4500');
+        this.addFloatingText(player.x, player.y - 45, '🧨 ZAPCO TNT 點火!', '#FF4500');
         break;
       }
       case 'SPRING': {
@@ -548,7 +548,7 @@ export class GameEngine {
         const dy = (player.y - 30) - this.ball.y;
         this.ball.vx = dx * 0.12;
         this.ball.vy = dy * 0.12;
-        this.addFloatingText(player.x, player.y - 45, '🧲 ACME 強力磁吸!', '#00FFFF');
+        this.addFloatingText(player.x, player.y - 45, '🧲 ZAPCO 強力磁吸!', '#00FFFF');
         this.spawnParticles(this.ball.x, this.ball.y, 12, '#00FFFF', 'smoke');
         break;
       }
@@ -575,8 +575,8 @@ export class GameEngine {
     this.shake(8);
 
     switch (player.charKey) {
-      case 'bugs': {
-        // Bugs Bunny: Rabbit Hole Tunnel Sneak
+      case 'digger': {
+        // Digger the Mole: Tunnel Sneak
         const targetX = this.ball.heldByPlayerIndex !== null ? this.ball.x : (index === 0 ? this.hoopRight.x - 80 : this.hoopLeft.x + 80);
         this.spawnParticles(player.x, player.y, 15, '#8B5A2B', 'smoke');
         player.x = targetX;
@@ -586,11 +586,11 @@ export class GameEngine {
         this.ball.heldByPlayerIndex = index;
         sound.playBoing();
         this.spawnParticles(player.x, player.y, 15, '#8B5A2B', 'smoke');
-        this.addFloatingText(player.x, player.y - 55, '🐰 兔巴哥：地洞神偷妙計！', '#FFE600');
+        this.addFloatingText(player.x, player.y - 55, '🐰 鑽鑽鼴鼠：地洞神偷妙計！', '#FFE600');
         break;
       }
-      case 'daffy': {
-        // Daffy Duck: Screaming Beak Shockwave
+      case 'honk': {
+        // Honk the Goose: Honk Shockwave
         sound.playExplosion();
         opp.vx = (opp.x > player.x ? 1 : -1) * 18;
         opp.vy = -10;
@@ -598,34 +598,34 @@ export class GameEngine {
         this.ball.heldByPlayerIndex = null;
         this.ball.vx = player.facing * 16;
         this.ball.vy = -8;
-        this.addFloatingText(player.x, player.y - 55, '🦆 太妃鴨：狂暴大嘴咆哮！', '#FF5500');
+        this.addFloatingText(player.x, player.y - 55, '🦆 吵吵鵝：狂暴大嘴咆哮！', '#FF5500');
         this.spawnParticles(player.x + player.facing * 40, player.y - 30, 20, '#FF5500', 'star');
         break;
       }
-      case 'coyote': {
-        // Wile E. Coyote: ACME Rocket Dash
+      case 'bolt': {
+        // Bolt the Beaver: Jetpack Dash
         player.rocketTimer = 55;
         sound.playSlideWhistle(true);
-        this.addFloatingText(player.x, player.y - 55, '🐺 黃土狼：ACME 火箭狂衝！', '#FF2200');
+        this.addFloatingText(player.x, player.y - 55, '🐺 發明家海狸：ZAPCO 火箭狂衝！', '#FF2200');
         break;
       }
-      case 'taz': {
-        // Taz: Tasmanian Tornado
+      case 'tusk': {
+        // Tusk the Boar: Spinning Tornado
         player.tornadoTimer = 180;
         sound.playBoing();
-        this.addFloatingText(player.x, player.y - 55, '🌪️ 大嘴怪：塔斯毀滅旋風！', '#8B4513');
+        this.addFloatingText(player.x, player.y - 55, '🌪️ 旋風山豬：山豬毀滅旋風！', '#8B4513');
         break;
       }
-      case 'lola': {
-        // Lola Bunny: Acrobatic Slam Dunk
+      case 'kiki': {
+        // Kiki the Kangaroo: Bounce Slam Dunk
         player.dunkTimer = 35;
         this.ball.heldByPlayerIndex = index;
         sound.playSlideWhistle(true);
-        this.addFloatingText(player.x, player.y - 55, '🐇 蘿拉兔：華麗翻騰暴扣！', '#FF1493');
+        this.addFloatingText(player.x, player.y - 55, '🐇 袋鼠琪琪：華麗翻騰暴扣！', '#FF1493');
         break;
       }
-      case 'marvin': {
-        // Marvin the Martian: Illudium Q-36 Anti-gravity Ray
+      case 'zeep': {
+        // Zeep the Moon Bot: Anti-gravity Tractor Beam
         opp.vy = -18;
         opp.burntTimer = 90;
         sound.playMagnet();
@@ -633,7 +633,7 @@ export class GameEngine {
         const targetHoop = index === 0 ? this.hoopRight : this.hoopLeft;
         this.ball.vx = (targetHoop.x - this.ball.x) * 0.08;
         this.ball.vy = -12;
-        this.addFloatingText(player.x, player.y - 55, '👽 馬文：Q-36 反重力射線！', '#00FF66');
+        this.addFloatingText(player.x, player.y - 55, '👽 吉普：反重力反重力射線！', '#00FF66');
         this.spawnParticles(opp.x, opp.y - 30, 20, '#00FF00', 'star');
         break;
       }
@@ -645,7 +645,7 @@ export class GameEngine {
   }
 
   private handleAI(ai: PlayerEntity, opp: PlayerEntity) {
-    const isLooney = this.difficulty === 'LOONEY';
+    const isWacky = this.difficulty === 'WACKY';
     const isEasy = this.difficulty === 'EASY';
 
     const ball = this.ball;
@@ -666,8 +666,8 @@ export class GameEngine {
       }
 
       // Shoot when in range or contested
-      const shootDistThreshold = this.sport === 'BASKETBALL' ? (isLooney ? 380 : 300) : (this.sport === 'SOCCER' ? 420 : 350);
-      const shootChance = isLooney ? 0.09 : isEasy ? 0.03 : 0.06;
+      const shootDistThreshold = this.sport === 'BASKETBALL' ? (isWacky ? 380 : 300) : (this.sport === 'SOCCER' ? 420 : 350);
+      const shootChance = isWacky ? 0.09 : isEasy ? 0.03 : 0.06;
 
       if (distToHoop < shootDistThreshold && isFacingHoop && Math.random() < shootChance) {
         ai.keys.attack = true;
@@ -692,23 +692,23 @@ export class GameEngine {
       }
 
       // Jump to intercept aerial ball
-      if (targetY < ai.y - 45 && ai.onGround && Math.abs(ai.x - targetX) < 90 && Math.random() < (isLooney ? 0.12 : 0.05)) {
+      if (targetY < ai.y - 45 && ai.onGround && Math.abs(ai.x - targetX) < 90 && Math.random() < (isWacky ? 0.12 : 0.05)) {
         ai.keys.up = true;
       }
 
       // Steal / tackle
-      if (Math.hypot(ai.x - targetX, ai.y - targetY) < 65 && Math.random() < (isLooney ? 0.15 : 0.06)) {
+      if (Math.hypot(ai.x - targetX, ai.y - targetY) < 65 && Math.random() < (isWacky ? 0.15 : 0.06)) {
         ai.keys.attack = true;
       }
     }
 
     // AI Item Usage
-    if (ai.item && Math.random() < (isLooney ? 0.04 : 0.015)) {
+    if (ai.item && Math.random() < (isWacky ? 0.04 : 0.015)) {
       ai.keys.item = true;
     }
 
     // AI Ultimate Usage
-    if (ai.skillMeter >= 100 && Math.random() < (isLooney ? 0.05 : 0.02)) {
+    if (ai.skillMeter >= 100 && Math.random() < (isWacky ? 0.05 : 0.02)) {
       ai.keys.skill = true;
     }
   }
@@ -760,7 +760,7 @@ export class GameEngine {
           this.shake(12);
           this.spawnParticles(h.x, h.y, 25, '#FF3300', 'star');
           this.spawnParticles(h.x, h.y, 15, '#FFAA00', 'smoke');
-          this.addFloatingText(h.x, h.y - 40, '💥 KABOOM! 炸裂！', '#FF0000');
+          this.addFloatingText(h.x, h.y - 40, '💥 KA-BLAM! 炸裂！', '#FF0000');
 
           // Blast radius affects players and ball
           this.players.forEach(p => {
@@ -924,7 +924,7 @@ export class GameEngine {
       this.players[0].stats.goals++;
       sound.playGoal();
       this.shake(8);
-      this.addFloatingText(this.hoopRight.x + 10, this.hoopRight.y - 40, `SWISH! 兔巴哥隊 +${points}!`, '#00F0FF');
+      this.addFloatingText(this.hoopRight.x + 10, this.hoopRight.y - 40, `SWISH! 鼴鼠隊 +${points}!`, '#00F0FF');
       this.spawnParticles(this.hoopRight.x + 20, this.hoopRight.y + 10, 20, '#00F0FF', 'star');
       this.resetBall(0);
     }
@@ -944,7 +944,7 @@ export class GameEngine {
       this.players[1].stats.goals++;
       sound.playGoal();
       this.shake(8);
-      this.addFloatingText(this.hoopLeft.x + 10, this.hoopLeft.y - 40, `SWISH! 太妃鴨隊 +${points}!`, '#FF3300');
+      this.addFloatingText(this.hoopLeft.x + 10, this.hoopLeft.y - 40, `SWISH! 吵吵鵝隊 +${points}!`, '#FF3300');
       this.spawnParticles(this.hoopLeft.x + 20, this.hoopLeft.y + 10, 20, '#FF3300', 'star');
       this.resetBall(1);
     }
@@ -964,7 +964,7 @@ export class GameEngine {
       sound.playGoal();
       sound.playWhistle();
       this.shake(10);
-      this.addFloatingText(CANVAS_WIDTH / 2, 220, '⚽ GOOOAL! 兔巴哥隊進球！', '#00FF66');
+      this.addFloatingText(CANVAS_WIDTH / 2, 220, '⚽ GOOOAL! 鼴鼠隊進球！', '#00FF66');
       this.spawnParticles(this.soccerGoalRight.x + 30, this.soccerGoalRight.y + 60, 25, '#00FF66', 'star');
       this.resetBall(0);
     }
@@ -980,7 +980,7 @@ export class GameEngine {
       sound.playGoal();
       sound.playWhistle();
       this.shake(10);
-      this.addFloatingText(CANVAS_WIDTH / 2, 220, '⚽ GOOOAL! 太妃鴨隊進球！', '#FF3300');
+      this.addFloatingText(CANVAS_WIDTH / 2, 220, '⚽ GOOOAL! 吵吵鵝隊進球！', '#FF3300');
       this.spawnParticles(this.soccerGoalLeft.x + 30, this.soccerGoalLeft.y + 60, 25, '#FF3300', 'star');
       this.resetBall(1);
     }

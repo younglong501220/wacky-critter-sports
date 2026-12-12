@@ -227,7 +227,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
       {/* Quick Keyboard Reference below Canvas */}
       <div className="text-center text-xs text-amber-200/80 hidden sm:block">
-        【鍵盤操作】<span className="text-yellow-300 font-bold">A / D</span> 移動 ｜ <span className="text-yellow-300 font-bold">W</span> 跳躍 ｜ <span className="text-cyan-300 font-bold">J</span> 拍球/抄截/射門 ｜ <span className="text-amber-300 font-bold">K</span> ACME道具 ｜ <span className="text-red-300 font-bold">L</span> 滿能大招
+        【鍵盤操作】<span className="text-yellow-300 font-bold">A / D</span> 移動 ｜ <span className="text-yellow-300 font-bold">W</span> 跳躍 ｜ <span className="text-cyan-300 font-bold">J</span> 拍球/抄截/射門 ｜ <span className="text-amber-300 font-bold">K</span> ZAPCO道具 ｜ <span className="text-red-300 font-bold">L</span> 滿能大招
       </div>
     </div>
   );

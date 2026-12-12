@@ -15,8 +15,8 @@ export default function App() {
   const [duration, setDuration] = useState<number>(60);
   const [difficulty, setDifficulty] = useState<Difficulty>('NORMAL');
 
-  const [p1Char, setP1Char] = useState<string>('bugs');
-  const [p2Char, setP2Char] = useState<string>('daffy');
+  const [p1Char, setP1Char] = useState<string>('digger');
+  const [p2Char, setP2Char] = useState<string>('honk');
 
   const [gameOverResult, setGameOverResult] = useState<{ p1: PlayerEntity; p2: PlayerEntity } | null>(null);
   const [showControls, setShowControls] = useState<boolean>(false);

@@ -51,7 +51,7 @@ export const ModeSelect: React.FC<ModeSelectProps> = ({
     {
       id: '1P_VS_AI' as GameMode,
       name: '單人挑戰 (vs AI)',
-      desc: '挑選你最愛的卡通巨星，單挑狡猾的 ACME 電腦對手！',
+      desc: '挑選你最愛的卡通巨星，單挑狡猾的 ZAPCO 電腦對手！',
       icon: User
     },
     {
@@ -62,8 +62,8 @@ export const ModeSelect: React.FC<ModeSelectProps> = ({
     },
     {
       id: 'TRAINING' as GameMode,
-      name: 'ACME 自由練習場',
-      desc: '無限時間測試大招、投籃彈道與 ACME 道具效果！',
+      name: 'ZAPCO 自由練習場',
+      desc: '無限時間測試大招、投籃彈道與 ZAPCO 道具效果！',
       icon: Target
     }
   ];
@@ -190,7 +190,7 @@ export const ModeSelect: React.FC<ModeSelectProps> = ({
             {[
               { id: 'EASY' as Difficulty, label: '休閒' },
               { id: 'NORMAL' as Difficulty, label: '正規' },
-              { id: 'LOONEY' as Difficulty, label: '狂暴' }
+              { id: 'WACKY' as Difficulty, label: '狂暴' }
             ].map(diff => (
               <button
                 key={diff.id}

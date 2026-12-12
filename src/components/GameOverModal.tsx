@@ -16,15 +16,15 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
   onRematch,
   onMenu
 }) => {
-  const p1Char = CHARACTERS[p1.charKey] || CHARACTERS.bugs;
-  const p2Char = CHARACTERS[p2.charKey] || CHARACTERS.daffy;
+  const p1Char = CHARACTERS[p1.charKey] || CHARACTERS.digger;
+  const p2Char = CHARACTERS[p2.charKey] || CHARACTERS.honk;
 
   const isP1Win = p1.score > p2.score;
   const isP2Win = p2.score > p1.score;
   const isTie = p1.score === p2.score;
 
   const winner = isP1Win ? p1 : isP2Win ? p2 : null;
-  const winnerChar = winner ? (CHARACTERS[winner.charKey] || CHARACTERS.bugs) : null;
+  const winnerChar = winner ? (CHARACTERS[winner.charKey] || CHARACTERS.digger) : null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
@@ -86,7 +86,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
                 <span className="font-bold text-white">{p1.stats.steals}</span>
               </div>
               <div className="flex justify-between">
-                <span>ACME 道具部署:</span>
+                <span>ZAPCO 道具部署:</span>
                 <span className="font-bold text-white">{p1.stats.itemsUsed}</span>
               </div>
               <div className="flex justify-between">
@@ -111,7 +111,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
                 <span className="font-bold text-white">{p2.stats.steals}</span>
               </div>
               <div className="flex justify-between">
-                <span>ACME 道具部署:</span>
+                <span>ZAPCO 道具部署:</span>
                 <span className="font-bold text-white">{p2.stats.itemsUsed}</span>
               </div>
               <div className="flex justify-between">

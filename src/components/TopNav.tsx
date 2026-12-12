@@ -36,7 +36,7 @@ export const TopNav: React.FC<TopNavProps> = ({
       {/* Zone 1: Single text element wordmark */}
       <div className="flex items-center gap-2">
         <span className="font-cartoon text-xl md:text-2xl text-yellow-400 tracking-wider drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)] whitespace-nowrap">
-          LOONEY TUNES ★ WACKY SPORTS
+          WACKY CRITTER SPORTS
         </span>
       </div>
 

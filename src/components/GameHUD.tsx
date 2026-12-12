@@ -15,8 +15,8 @@ export const GameHUD: React.FC<GameHUDProps> = ({
   timeRemaining,
   sport
 }) => {
-  const p1Char = CHARACTERS[p1.charKey] || CHARACTERS.bugs;
-  const p2Char = CHARACTERS[p2.charKey] || CHARACTERS.daffy;
+  const p1Char = CHARACTERS[p1.charKey] || CHARACTERS.digger;
+  const p2Char = CHARACTERS[p2.charKey] || CHARACTERS.honk;
 
   const getItemLabel = (item: ItemType | null) => {
     if (!item) return '無';
@@ -24,7 +24,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
       case 'ANVIL': return '1000t 鐵砧';
       case 'TNT': return 'TNT 炸藥';
       case 'SPRING': return '超級彈簧';
-      case 'MAGNET': return 'ACME 磁鐵';
+      case 'MAGNET': return 'ZAPCO 磁鐵';
       case 'BANANA': return '香蕉皮';
     }
   };
@@ -87,7 +87,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                 </span>
               )}
             </div>
-            {/* ACME Item Tag */}
+            {/* ZAPCO Item Tag */}
             <div className="text-[11px] text-stone-300 mt-0.5 flex items-center gap-1 font-medium">
               <span>{getItemEmoji(p1.item)}</span>
               <span>道具: {getItemLabel(p1.item)}</span>
@@ -147,7 +147,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                 />
               </div>
             </div>
-            {/* ACME Item Tag */}
+            {/* ZAPCO Item Tag */}
             <div className="text-[11px] text-stone-300 mt-0.5 flex items-center justify-end gap-1 font-medium">
               {!p2.isAI && p2.item && <span className="text-amber-400 font-bold">[按 2]</span>}
               <span>道具: {getItemLabel(p2.item)}</span>

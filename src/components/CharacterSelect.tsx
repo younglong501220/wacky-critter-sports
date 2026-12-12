@@ -25,7 +25,7 @@ export const CharacterSelect: React.FC<CharacterSelectProps> = ({
   const [activeTab, setActiveTab] = useState<'P1' | 'P2'>('P1');
   const characterList = Object.values(CHARACTERS);
 
-  const selectedChar = CHARACTERS[activeTab === 'P1' ? p1Char : p2Char] || CHARACTERS.bugs;
+  const selectedChar = CHARACTERS[activeTab === 'P1' ? p1Char : p2Char] || CHARACTERS.digger;
 
   const handlePick = (id: string) => {
     sound.playBoing();

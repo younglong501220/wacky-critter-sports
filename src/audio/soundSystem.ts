@@ -1,5 +1,5 @@
 /**
- * Cartoon Web Audio Synthesizer for Looney Tunes Wacky Sports
+ * Cartoon Web Audio Synthesizer for Wacky Critter Sports
  * Pure Web Audio API implementation — zero external mp3/wav files required!
  */
 
@@ -287,7 +287,7 @@ class SoundSystem {
     } catch {}
   }
 
-  // ACME Super Magnet hum
+  // ZAPCO Super Magnet hum
   public playMagnet() {
     if (!this.sfxEnabled || !this.ctx) return;
     try {

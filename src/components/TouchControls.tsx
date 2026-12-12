@@ -66,7 +66,7 @@ export const TouchControls: React.FC<TouchControlsProps> = ({ player }) => {
           <span className="text-[10px] font-bold">拍/射門</span>
         </button>
 
-        {/* ACME Item Button */}
+        {/* ZAPCO Item Button */}
         <button
           onTouchStart={e => handleTouchStart('item', e)}
           onMouseDown={e => handleTouchStart('item', e)}

@@ -55,7 +55,7 @@ export const ControlsGuideModal: React.FC<ControlsGuideModalProps> = ({ onClose 
                 <span className="font-mono font-bold bg-cyan-900 text-cyan-200 px-2 py-0.5 rounded">J</span>
               </div>
               <div className="flex justify-between items-center bg-stone-900/80 px-2.5 py-1.5 rounded-lg border border-stone-700">
-                <span className="text-stone-300">使用 ACME 道具:</span>
+                <span className="text-stone-300">使用 ZAPCO 道具:</span>
                 <span className="font-mono font-bold bg-amber-900 text-amber-200 px-2 py-0.5 rounded">K</span>
               </div>
               <div className="flex justify-between items-center bg-stone-900/80 px-2.5 py-1.5 rounded-lg border border-stone-700">
@@ -85,7 +85,7 @@ export const ControlsGuideModal: React.FC<ControlsGuideModalProps> = ({ onClose 
                 <span className="font-mono font-bold bg-cyan-900 text-cyan-200 px-2 py-0.5 rounded">小鍵盤 1 或 ,</span>
               </div>
               <div className="flex justify-between items-center bg-stone-900/80 px-2.5 py-1.5 rounded-lg border border-stone-700">
-                <span className="text-stone-300">使用 ACME 道具:</span>
+                <span className="text-stone-300">使用 ZAPCO 道具:</span>
                 <span className="font-mono font-bold bg-amber-900 text-amber-200 px-2 py-0.5 rounded">小鍵盤 2 或 .</span>
               </div>
               <div className="flex justify-between items-center bg-stone-900/80 px-2.5 py-1.5 rounded-lg border border-stone-700">
@@ -96,11 +96,11 @@ export const ControlsGuideModal: React.FC<ControlsGuideModalProps> = ({ onClose 
           </div>
         </div>
 
-        {/* 2. ACME Arsenal Reference */}
+        {/* 2. ZAPCO Arsenal Reference */}
         <div className="bg-stone-800/70 p-4 rounded-2xl border border-stone-700 mb-6">
           <div className="flex items-center gap-1.5 font-cartoon text-yellow-400 text-sm mb-3">
             <Sparkles className="w-4 h-4" />
-            <span>ACME 瘋狂空投武器一覽</span>
+            <span>ZAPCO 瘋狂空投武器一覽</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs">
             <div className="p-2 bg-stone-900/80 rounded-xl border border-stone-700">
@@ -110,7 +110,7 @@ export const ControlsGuideModal: React.FC<ControlsGuideModalProps> = ({ onClose 
             </div>
             <div className="p-2 bg-stone-900/80 rounded-xl border border-stone-700">
               <div className="text-2xl mb-1">🧨</div>
-              <div className="font-bold text-red-400">ACME TNT</div>
+              <div className="font-bold text-red-400">ZAPCO TNT</div>
               <div className="text-[10px] text-stone-400 mt-1">倒數引爆，震飛所有人與球！</div>
             </div>
             <div className="p-2 bg-stone-900/80 rounded-xl border border-stone-700">
