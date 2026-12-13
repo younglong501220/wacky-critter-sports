@@ -53,8 +53,8 @@ export const GameHUD: React.FC<GameHUDProps> = ({
       {/* Top Main Scoreboard & Timers */}
       <div className="flex items-center justify-between px-2 sm:px-4 py-2 bg-stone-950/80 rounded-2xl border-2 border-amber-600/70 shadow-lg backdrop-blur-sm">
         {/* P1 Section */}
-        <div className="flex items-center gap-3">
-          <div className="text-3xl sm:text-4xl p-1 bg-stone-900 rounded-xl border border-cyan-500/60 shadow">
+        <div className="flex items-center gap-1.5 sm:gap-3">
+          <div className="text-2xl sm:text-4xl p-1 bg-stone-900 rounded-xl border border-cyan-500/60 shadow">
             {p1Char.avatarEmoji}
           </div>
           <div>
@@ -71,7 +71,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
             </div>
             {/* Skill Bar */}
             <div className="flex items-center gap-1 mt-0.5">
-              <div className="w-24 sm:w-32 h-2.5 bg-stone-900 rounded-full border border-stone-700 overflow-hidden relative">
+              <div className="w-16 sm:w-32 h-2.5 bg-stone-900 rounded-full border border-stone-700 overflow-hidden relative">
                 <div
                   className={`h-full rounded-full transition-all duration-150 ${
                     p1.skillMeter >= 100
@@ -113,8 +113,8 @@ export const GameHUD: React.FC<GameHUDProps> = ({
         </div>
 
         {/* P2 Section */}
-        <div className="flex items-center gap-3 text-right flex-row-reverse">
-          <div className="text-3xl sm:text-4xl p-1 bg-stone-900 rounded-xl border border-red-500/60 shadow">
+        <div className="flex items-center gap-1.5 sm:gap-3 text-right flex-row-reverse">
+          <div className="text-2xl sm:text-4xl p-1 bg-stone-900 rounded-xl border border-red-500/60 shadow">
             {p2Char.avatarEmoji}
           </div>
           <div>
@@ -136,7 +136,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                   大招就緒!
                 </span>
               )}
-              <div className="w-24 sm:w-32 h-2.5 bg-stone-900 rounded-full border border-stone-700 overflow-hidden relative">
+              <div className="w-16 sm:w-32 h-2.5 bg-stone-900 rounded-full border border-stone-700 overflow-hidden relative">
                 <div
                   className={`h-full rounded-full transition-all duration-150 ${
                     p2.skillMeter >= 100

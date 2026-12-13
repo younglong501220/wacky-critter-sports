@@ -32,7 +32,7 @@ export const TopNav: React.FC<TopNavProps> = ({
   };
 
   return (
-    <header className="w-full bg-amber-950/90 border-b-4 border-amber-600 px-4 py-2.5 flex items-center justify-between text-white shadow-lg sticky top-0 z-40 backdrop-blur-md">
+    <header className="w-full bg-amber-950/90 border-b-4 border-amber-600 px-4 py-2.5 flex flex-wrap gap-y-2 items-center justify-between text-white shadow-lg sticky top-0 z-40 backdrop-blur-md">
       {/* Zone 1: Single text element wordmark */}
       <div className="flex items-center gap-2">
         <span className="font-cartoon text-xl md:text-2xl text-yellow-400 tracking-wider drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)] whitespace-nowrap">
