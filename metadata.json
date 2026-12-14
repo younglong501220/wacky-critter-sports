@@ -1,7 +1,0 @@
-{
-  "name": "瘋狂動物運動會 (Wacky Critter Sports)",
-  "description": "經典卡通狂暴亂鬥運動會！操控鑽鑽鼴鼠、吵吵鵝、發明家海狸與旋風山豬，享受 ZAPCO 道具、鐵砧空投、TNT 爆破與狂暴大招對決！",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
-
